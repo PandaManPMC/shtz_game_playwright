@@ -1,0 +1,11 @@
+now.log
+*.log
+user_data
+*.exe
+build
+.idea
+*.spec
+__pycache__
+dist
+ms-playwright
+user_data
