@@ -27,3 +27,7 @@ users = [
 def get_user(index):
     return users[index]
 
+def get_user_pwd(username):
+    for user in users:
+        if user[0] == username:
+            return user[1]

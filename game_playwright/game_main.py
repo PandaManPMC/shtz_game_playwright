@@ -62,7 +62,6 @@ def run_shuatu(event=None):
     with LOCK_GLOBAL_UI:
         shanhetuzhiv2_shuatu.is_run_shuatu = True
         user_name = entry_username.get()
-        pwd = entry_pwd.get()
         btn_run_shuatu.config(bg="red")
 
         first_map = entry_first_map.get()
@@ -88,7 +87,8 @@ def run_shuatu(event=None):
         else:
             return
 
-        t = threading.Thread(target=shanhetuzhiv2_shuatu.run_shuatu, args=(user_name, pwd, first_map, last_map, suiji_time, floor), daemon=True)
+        t = threading.Thread(target=shanhetuzhiv2_shuatu.run_shuatu,
+                             args=(user_name, my_data.get_user_pwd(user_name), first_map, last_map, suiji_time, floor), daemon=True)
         t.start()
 
 
@@ -99,9 +99,8 @@ def run_shua_richang(event=None):
         log3.console(f"shanhetuzhiv2_rc.is_run_richang={shanhetuzhiv2_rc.is_run_richang}")
 
         user_name = entry_username.get()
-        pwd = entry_pwd.get()
 
-        t = threading.Thread(target=shanhetuzhiv2_rc.run_shua_richang, args=(user_name, pwd), daemon=True)
+        t = threading.Thread(target=shanhetuzhiv2_rc.run_shua_richang, args=(user_name, my_data.get_user_pwd(user_name)), daemon=True)
         t.start()
 
 
@@ -228,14 +227,6 @@ if __name__ == "__main__":
     entry_username.pack(side=tk.LEFT, padx=10)
     entry_username.pack_configure(ipady=3)
     entry_username.insert(0, def_user[0])
-
-    label_first_map = tk.Label(fun_frame_q_h2, text="密码：")
-    label_first_map.pack(side=tk.LEFT)
-
-    entry_pwd = tk.Entry(fun_frame_q_h2, width=10)
-    entry_pwd.pack(side=tk.LEFT, padx=10)
-    entry_pwd.pack_configure(ipady=3)
-    entry_pwd.insert(0, def_user[1])
 
     fun_frame_q_h3 = tk.Frame(scrollable_frame)
     fun_frame_q_h3.pack(pady=10, side=tk.TOP, fill="x", anchor="w")
