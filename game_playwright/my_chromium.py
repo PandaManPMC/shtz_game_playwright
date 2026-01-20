@@ -41,7 +41,7 @@ def find_chromium():
 
 
 def open_chrome(url: str, username: str, wight=1280, height=720, position_x=0,position_y=0,
-                devtools: bool = False, user_data_path='./'):
+                devtools: bool = False, user_data_path='user_data'):
     if "" == url:
         url = 'https://blog.pandamancoin.com/'
     return open_chrome_launch_persistent_context(url, username, wight, height,
